@@ -527,10 +527,10 @@ def gen_blueprints(
   exclude_srcs = []
 
   if header_arch == "arm":
-    exclude_srcs = ['linux/a.out.h']
+    exclude_srcs = ['linux/a.out.h', 'linux/signal.h', 'asm-generic/signal.h']
 
   if header_arch == "arm64":
-    exclude_srcs = ['linux/a.out.h']
+    exclude_srcs = ['linux/a.out.h', 'linux/signal.h', 'asm-generic/signal.h']
 
   # Scan the arch_asm_kbuild file for files that need to be generated and those
   # that are generic (i.e., need to be wrapped).
@@ -544,7 +544,7 @@ def gen_blueprints(
 
   arch_out = []
   error_count += find_out(
-      verbose, module_dir, arch_prefix, rel_glob, None, arch_out)
+      verbose, module_dir, arch_prefix, rel_glob, ['asm/signal.h'], arch_out)
 
   techpack_out = [x.split('include/uapi/')[1] for x in techpack_include_uapi]
 

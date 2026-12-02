@@ -12,6 +12,8 @@ gen_headers_srcs_arm = [
 
 gen_headers_exclude_srcs_arm = [
     "include/uapi/linux/a.out.h",
+    "include/uapi/linux/signal.h",
+    "include/uapi/asm-generic/signal.h",
 ]
 
 gen_headers_out_arm = [
@@ -72,7 +74,6 @@ gen_headers_out_arm = [
     "asm-generic/shmbuf.h",
     "asm-generic/siginfo.h",
     "asm-generic/signal-defs.h",
-    "asm-generic/signal.h",
     "asm-generic/socket.h",
     "asm-generic/sockios.h",
     "asm-generic/stat.h",
@@ -534,7 +535,6 @@ gen_headers_out_arm = [
     "linux/serial_reg.h",
     "linux/serio.h",
     "linux/shm.h",
-    "linux/signal.h",
     "linux/signalfd.h",
     "linux/smc.h",
     "linux/smc_diag.h",
@@ -974,7 +974,6 @@ gen_headers_out_arm = [
     "asm/ptrace.h",
     "asm/setup.h",
     "asm/sigcontext.h",
-    "asm/signal.h",
     "asm/stat.h",
     "asm/statfs.h",
     "asm/swab.h",
