@@ -570,7 +570,8 @@ def gen_blueprints(
 
     f.write('    "%s",\n' % generic_src)
     f.write('    "%s",\n' % arch_src)
-    f.write('    "%s",\n' % techpack_src)
+    if techpack_out:
+      f.write('    "%s",\n' % techpack_src)
     f.write(']\n')
     f.write('\n')
 
@@ -647,7 +648,10 @@ def gen_blueprints(
     f.write('        "--gen_dir $(genDir) " +\n')
     f.write('        "--arch_asm_kbuild $(location %s) " +\n' % rel_arch_asm_kbuild)
     f.write('        "--arch_include_uapi $(locations %s) " +\n' % arch_src)
-    f.write('        "--techpack_include_uapi $(locations %s) " +\n' % techpack_src)
+    if techpack_out:
+      f.write('        "--techpack_include_uapi $(locations %s) " +\n' % techpack_src)
+    else:
+      f.write('        "--techpack_include_uapi " +\n')
     f.write('        "--asm_generic_kbuild $(location %s) " +\n' % rel_asm_generic_kbuild)
     f.write('        "blueprints " +\n')
     f.write('        "# $(in)",\n')
@@ -679,7 +683,10 @@ def gen_blueprints(
     f.write('        "--gen_dir $(genDir) " +\n')
     f.write('        "--arch_asm_kbuild $(location %s) " +\n' % rel_arch_asm_kbuild)
     f.write('        "--arch_include_uapi $(locations %s) " +\n' % arch_src)
-    f.write('        "--techpack_include_uapi $(locations %s) " +\n' % techpack_src)
+    if techpack_out:
+      f.write('        "--techpack_include_uapi $(locations %s) " +\n' % techpack_src)
+    else:
+      f.write('        "--techpack_include_uapi " +\n')
     f.write('        "--asm_generic_kbuild $(location %s) " +\n' % rel_asm_generic_kbuild)
     f.write('        "headers " +\n')
     f.write('        "--old_gen_headers_bp $(location %s) " +\n' % old_gen_headers_bp)
